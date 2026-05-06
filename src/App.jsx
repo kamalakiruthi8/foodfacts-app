@@ -17,7 +17,7 @@ function App() {
           query
         )}&search_simple=1&action=process&json=1`
       );
-
+// testing PR setup
       const data = await res.json();
 
       const filteredProducts = data.products.filter(
