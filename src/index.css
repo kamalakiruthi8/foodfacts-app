@@ -1,88 +1,268 @@
-body {
+/* ========== BASE RESET ========== */
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   font-family: Arial, sans-serif;
-  background-color: #f6f7fb;
-  color: #333;
 }
 
-h1 {
+/* ========== LIGHT MODE ========== */
+.light {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff7ed, #ffe4e6, #fef3c7);
+  color: #222;
+}
+
+/* ========== DARK MODE ========== */
+.dark {
+  min-height: 100vh;
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark .navbar {
+  background: rgba(30, 41, 59, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar a {
+  margin-right: 12px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+}
+
+.navbar a.active {
+  font-weight: bold;
+  border-bottom: 2px solid #ef4444;
+}
+
+.dark .navbar a.active {
+  border-bottom: 2px solid #38bdf8;
+}
+
+/* Toggle Button */
+.toggle-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #ef4444;
+  color: white;
+  transition: 0.2s;
+}
+
+.toggle-btn:hover {
+  transform: scale(1.05);
+}
+
+.dark .toggle-btn {
+  background: #38bdf8;
+}
+
+/* ========== HOME PAGE ========== */
+.home-container {
   text-align: center;
-  margin-top: 20px;
-  color: #2d6cdf;
+  padding: 30px;
 }
 
-/* Center everything */
-div {
-  text-align: center;
+.title {
+  font-size: 42px;
+  margin-bottom: 5px;
+  color: #ef4444;
 }
 
-/* Search bar styling */
-form {
-  margin: 20px auto;
+.dark .title {
+  color: #38bdf8;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.dark .subtitle {
+  color: #cbd5e1;
+}
+
+/* Search Box */
+.search-box {
   display: flex;
   justify-content: center;
   gap: 10px;
+  margin-bottom: 25px;
 }
 
-input {
-  padding: 10px;
-  width: 250px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+.search-box input {
+  padding: 12px;
+  width: 280px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
   outline: none;
+  font-size: 14px;
 }
 
-button {
-  padding: 10px 15px;
-  background-color: #2d6cdf;
+.search-box input:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.3);
+}
+
+.search-box button {
+  padding: 12px 18px;
+  background: #ef4444;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-button:hover {
-  background-color: #1f4fbf;
+.search-box button:hover {
+  background: #dc2626;
 }
 
-/* Cards container */
+/* States */
+.loading {
+  color: #f59e0b;
+  font-weight: bold;
+}
+
+.hint {
+  color: #666;
+}
+
+.dark .hint {
+  color: #94a3b8;
+}
+
+/* ========== FOOD GRID ========== */
 .container {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 15px;
-  padding: 20px;
+  padding: 10px;
 }
 
-/* Food card */
+/* ========== FOOD CARD ========== */
 .card {
   background: white;
-  width: 220px;
-  padding: 15px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-  text-align: left;
-  transition: transform 0.2s ease;
+  border-radius: 16px;
+  padding: 12px;
+  width: 200px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+  cursor: pointer;
 }
 
 .card:hover {
-  transform: scale(1.05);
+  transform: translateY(-5px);
 }
 
 .card img {
   width: 100%;
+  border-radius: 12px;
   height: 120px;
   object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 10px;
 }
 
 .card h3 {
-  margin: 5px 0;
   font-size: 16px;
+  margin: 8px 0;
 }
 
 .card p {
-  margin: 3px 0;
   font-size: 13px;
+  color: #666;
+}
+
+/* Dark mode cards */
+.dark .card {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.dark .card p {
+  color: #cbd5e1;
+}
+
+/* ========== ERROR / EMPTY STATES ========== */
+.error {
+  color: red;
+  font-weight: bold;
+}
+
+.empty {
+  color: #666;
+}
+
+.dark .empty {
+  color: #94a3b8;
+}
+/* ================= FLOATING BACKGROUND ================= */
+
+.floating-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* IMPORTANT: don’t block clicks */
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* base floating style */
+.float-item {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.08;
+  animation: floatUp 12s linear infinite;
+}
+
+/* different positions + delays */
+.f0 { left: 10%; animation-delay: 0s; }
+.f1 { left: 25%; animation-delay: 2s; }
+.f2 { left: 40%; animation-delay: 4s; }
+.f3 { left: 55%; animation-delay: 1s; }
+.f4 { left: 70%; animation-delay: 3s; }
+.f5 { left: 85%; animation-delay: 5s; }
+.f6 { left: 20%; animation-delay: 6s; }
+.f7 { left: 60%; animation-delay: 7s; }
+
+/* animation */
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.08;
+  }
+
+  100% {
+    transform: translateY(-20vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* IMPORTANT: keep UI above floating layer */
+.home-container,
+.navbar,
+.card {
+  position: relative;
+  z-index: 1;
 }
