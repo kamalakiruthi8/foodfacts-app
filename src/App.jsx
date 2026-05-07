@@ -1,56 +1,65 @@
-import { useState } from "react";
-import SearchBar from "./components/SearchBar";
-import FoodList from "./components/FoodList";
+import { useReducer, useState } from "react";
+import { Routes, Route } from "react-router-dom";
 
-function App() {
-  const [results, setResults] = useState([]);
-  const [loading, setLoading] = useState(false);
+import HomePage from "./pages/HomePage";
+import DetailPage from "./pages/DetailPage";
+import SavedPage from "./pages/SavedPage";
+import NavBar from "./components/NavBar";
 
-  const handleSearch = async (query) => {
-    if (!query) return;
+function reducer(state, action) {
+  switch (action.type) {
+    case "ADD":
+      if (state.find((p) => p.code === action.product.code)) return state;
+      return [...state, action.product];
 
-    try {
-      setLoading(true);
+    case "REMOVE":
+      return state.filter((p) => p.code !== action.code);
 
-      const res = await fetch(
-        `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(
-          query
-        )}&search_simple=1&action=process&json=1`
-      );
+    default:
+      return state;
+  }
+}
 
-      const data = await res.json();
-
-      const filteredProducts = data.products.filter(
-        (p) => p.product_name && p.product_name.trim() !== ""
-      );
-
-      setResults(filteredProducts);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-      setResults([]);
-    } finally {
-      setLoading(false);
-    }
-  };
+function FloatingFood() {
+  const foods = ["🍔", "🍕", "🍟", "🍩", "🍓", "🍎", "🥗", "🍉"];
 
   return (
-    <div>
-      <h1>FoodFacts 🍎</h1>
+    <div className="floating-container">
+      {foods.map((f, i) => (
+        <span key={i} className={`float-item f${i}`}>
+          {f}
+        </span>
+      ))}
+    </div>
+  );
+}
 
-      <SearchBar onSearch={handleSearch} />
+function App() {
+  const [saved, dispatch] = useReducer(reducer, []);
+  const [darkMode, setDarkMode] = useState(false);
 
-      {/* Loading state */}
-      {loading && <p>Loading food data...</p>}
+  return (
+    <div className={darkMode ? "dark" : "light"}>
+      {/* floating background */}
+      <FloatingFood />
 
-      {/* Empty state (before search) */}
-      {!loading && results.length === 0 && (
-        <p>Search for a food like "banana", "milk", or "bread" 🍞</p>
-      )}
+      <NavBar
+        savedCount={saved.length}
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+      />
 
-      {/* Results */}
-      {!loading && results.length > 0 && (
-        <FoodList products={results} />
-      )}
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route
+          path="/product/:barcode"
+          element={<DetailPage saved={saved} dispatch={dispatch} />}
+        />
+        <Route
+          path="/saved"
+          element={<SavedPage saved={saved} dispatch={dispatch} />}
+        />
+      </Routes>
     </div>
   );
 }
